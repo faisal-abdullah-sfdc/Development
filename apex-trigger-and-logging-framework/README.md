@@ -11,6 +11,14 @@ Everything is built from scratch in a Developer Edition org with sample data. No
 
 ![How it works](docs/architecture.png)
 
+## See it working
+
+**1. A new Account with 2,000,000 revenue: Rating set to Hot and an onboarding task created automatically**
+![Account with Rating Hot and an onboarding call task](docs/account-rating-and-task.png)
+
+**2. Deleting an Account that still has an open Opportunity is blocked**
+![Delete blocked: This account has open opportunities](docs/blocked-delete.png)
+
 ---
 
 ## What's inside
