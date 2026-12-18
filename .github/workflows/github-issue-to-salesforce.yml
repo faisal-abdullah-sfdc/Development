@@ -1,0 +1,59 @@
+name: GitHub issue status to Salesforce Cases
+
+# When an issue is closed or reopened, update every Salesforce Case linked to it
+# (Case.Issue_Id__c = issue number) through the CaseIssueStatusResource Apex REST endpoint.
+on:
+  issues:
+    types: [closed, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  update-cases:
+    name: Update linked Cases
+    runs-on: ubuntu-latest
+    env:
+      # Settings > Secrets and variables > Actions > SFDX_AUTH_URL
+      # Value: the "Sfdx Auth Url" line from `sf org display --verbose --target-org <alias>`
+      SFDX_AUTH_URL: ${{ secrets.SFDX_AUTH_URL }}
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+      ISSUE_STATE: ${{ github.event.issue.state }}
+    steps:
+      - name: Check configuration
+        if: env.SFDX_AUTH_URL == ''
+        run: |
+          echo "::error::SFDX_AUTH_URL secret is not set, so Salesforce can't be updated."
+          exit 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Salesforce CLI
+        run: npm install --global @salesforce/cli
+
+      - name: Log in to Salesforce
+        run: |
+          echo "$SFDX_AUTH_URL" > ./auth-url.txt
+          sf org login sfdx-url --sfdx-url-file ./auth-url.txt --alias sf-org > /dev/null
+          rm ./auth-url.txt
+
+      - name: Update linked Cases
+        run: |
+          ORG_JSON=$(sf org display --target-org sf-org --json)
+          ACCESS_TOKEN=$(echo "$ORG_JSON" | jq -r '.result.accessToken')
+          INSTANCE_URL=$(echo "$ORG_JSON" | jq -r '.result.instanceUrl')
+          echo "::add-mask::$ACCESS_TOKEN"
+
+          PAYLOAD=$(jq -n --argjson n "$ISSUE_NUMBER" --arg s "$ISSUE_STATE" '{issueNumber: $n, state: $s}')
+          echo "Issue #$ISSUE_NUMBER is now $ISSUE_STATE"
+
+          RESPONSE=$(curl --silent --show-error --fail-with-body \
+            --request POST "$INSTANCE_URL/services/apexrest/github/issue-status" \
+            --header "Authorization: Bearer $ACCESS_TOKEN" \
+            --header "Content-Type: application/json" \
+            --data "$PAYLOAD")
+          echo "Salesforce response: $RESPONSE"
+          echo "### Issue #$ISSUE_NUMBER $ISSUE_STATE" >> "$GITHUB_STEP_SUMMARY"
+          echo "Cases updated: $(echo "$RESPONSE" | jq -r '.casesUpdated')" >> "$GITHUB_STEP_SUMMARY"

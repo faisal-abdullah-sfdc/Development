@@ -6,7 +6,7 @@ Each folder is a self-contained Salesforce DX project that rebuilds a pattern I 
 | Project | What it shows | Status |
 |---|---|---|
 | [apex-trigger-and-logging-framework](apex-trigger-and-logging-framework) | Trigger handler framework, on/off switch per handler, recursion guard, platform-event logger that survives rollbacks | ✅ Ready |
-| salesforce-github-sync-n8n | Two-way sync between Salesforce Cases and GitHub Issues with n8n | 🚧 Coming soon |
+| [salesforce-github-issue-sync](salesforce-github-issue-sync) | New Case opens a GitHub issue; closing the issue closes the linked Cases (Apex, Named Credentials, GitHub Actions) | ✅ Ready |
 | sftp-to-salesforce-loader | Automated SFTP file pickup, parsing and loading with n8n | 🚧 Coming soon |
 | salesforce-rest-integration-patterns | Named Credentials, callout services, Queueable retry, mock tests | 🚧 Coming soon |
 | lwc-component-library | Reusable Lightning Web Components with Apex and Jest tests | 🚧 Coming soon |

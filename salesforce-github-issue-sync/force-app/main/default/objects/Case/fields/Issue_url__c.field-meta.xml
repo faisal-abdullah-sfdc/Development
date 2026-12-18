@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Issue_url__c</fullName>
+    <description>Link to the linked GitHub issue.</description>
+    <externalId>false</externalId>
+    <label>Issue url</label>
+    <required>false</required>
+    <type>Url</type>
+</CustomField>

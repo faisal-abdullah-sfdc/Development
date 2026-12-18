@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="Project Apex rules"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+    <description>Apex rules checked on every push.</description>
+    <rule ref="category/apex/bestpractices.xml">
+        <!-- Tests here cover framework behaviour, not user permissions. -->
+        <exclude name="ApexUnitTestClassShouldHaveRunAs"/>
+    </rule>
+    <rule ref="category/apex/errorprone.xml"/>
+    <rule ref="category/apex/security.xml"/>
+    <rule ref="category/apex/performance.xml"/>
+    <rule ref="category/apex/codestyle.xml"/>
+    <rule ref="category/apex/design.xml">
+        <exclude name="AvoidDeeplyNestedIfStmts"/>
+    </rule>
+</ruleset>

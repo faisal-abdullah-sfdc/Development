@@ -1,0 +1,7 @@
+# Files that should not be deployed to or retrieved from the org
+package.xml
+**/jsconfig.json
+**/.eslintrc.json
+**/__tests__/**
+.sfdx/
+.sf/

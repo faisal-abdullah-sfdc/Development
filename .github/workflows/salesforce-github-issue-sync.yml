@@ -1,0 +1,32 @@
+name: Salesforce GitHub Issue Sync
+
+on:
+  push:
+    paths:
+      - "salesforce-github-issue-sync/**"
+      - ".github/workflows/salesforce-github-issue-sync.yml"
+  pull_request:
+    paths:
+      - "salesforce-github-issue-sync/**"
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: salesforce-github-issue-sync
+
+jobs:
+  static-analysis:
+    name: PMD static analysis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Install PMD
+        run: |
+          curl -sSL -o /tmp/pmd.zip https://github.com/pmd/pmd/releases/download/pmd_releases%2F7.9.0/pmd-dist-7.9.0-bin.zip
+          unzip -q /tmp/pmd.zip -d /tmp
+      - name: Run PMD
+        run: /tmp/pmd-bin-7.9.0/bin/pmd check -d force-app -R config/pmd-ruleset.xml -f text --no-progress
