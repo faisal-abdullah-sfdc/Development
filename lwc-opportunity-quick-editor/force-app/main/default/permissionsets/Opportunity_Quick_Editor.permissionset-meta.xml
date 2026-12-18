@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Opportunity Quick Editor</label>
+    <description>Lets users run the Opportunity Quick Editor on Account pages. Their own Opportunity permissions still apply.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <classAccesses>
+        <apexClass>OpportunityQuickEditController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+</PermissionSet>

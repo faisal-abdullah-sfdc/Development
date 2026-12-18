@@ -1,0 +1,13 @@
+{
+  "name": "lwc-opportunity-quick-editor",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Inline editor for an Account's open Opportunities (LWC + Apex)",
+  "scripts": {
+    "test": "sfdx-lwc-jest",
+    "test:coverage": "sfdx-lwc-jest --coverage"
+  },
+  "devDependencies": {
+    "@salesforce/sfdx-lwc-jest": "^7.0.0"
+  }
+}

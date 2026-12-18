@@ -9,6 +9,6 @@ Each folder is a self-contained Salesforce DX project that rebuilds a pattern I 
 | [salesforce-github-issue-sync](salesforce-github-issue-sync) | New Case opens a GitHub issue; closing the issue closes the linked Cases (Apex, Named Credentials, GitHub Actions) | ✅ Ready |
 | sftp-to-salesforce-loader | Automated SFTP file pickup, parsing and loading with n8n | 🚧 Coming soon |
 | salesforce-rest-integration-patterns | Named Credentials, callout services, Queueable retry, mock tests | 🚧 Coming soon |
-| lwc-component-library | Reusable Lightning Web Components with Apex and Jest tests | 🚧 Coming soon |
+| [lwc-opportunity-quick-editor](lwc-opportunity-quick-editor) | Edit an Account's open Opportunities inline and save them all at once (LWC, custom datatable type, Apex, Jest) | ✅ Ready |
 
 **Work with me:** [Upwork](https://www.upwork.com/freelancers/~019a02e695548fd79f) · [Trailblazer](https://www.salesforce.com/trailblazer/faisal-abdullah) · [LinkedIn](https://www.linkedin.com/in/faisal-abdullah786)

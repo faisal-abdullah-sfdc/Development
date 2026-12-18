@@ -1,0 +1,64 @@
+<template>
+    <lightning-card title={cardTitle} icon-name="standard:opportunity">
+        <lightning-button-icon
+            slot="actions"
+            icon-name="utility:refresh"
+            alternative-text="Refresh"
+            title="Refresh"
+            onclick={handleRefresh}
+        ></lightning-button-icon>
+
+        <template lwc:if={isLoading}>
+            <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+        </template>
+
+        <template lwc:if={errorMessage}>
+            <div class="slds-p-horizontal_medium">
+                <div class="slds-notify slds-notify_alert slds-alert_error load-error" role="alert">
+                    {errorMessage}
+                </div>
+            </div>
+        </template>
+        <template lwc:elseif={hasRows}>
+            <div class="slds-p-horizontal_medium slds-p-bottom_small summary">
+                <span class="slds-m-right_large">
+                    Open pipeline:
+                    <strong class="slds-m-left_xx-small total">
+                        <lightning-formatted-number
+                            value={totalAmount}
+                            format-style="currency"
+                            maximum-fraction-digits="0"
+                        ></lightning-formatted-number>
+                    </strong>
+                </span>
+                <template lwc:if={overdueCount}>
+                    <span class="slds-text-color_error overdue">
+                        <lightning-icon
+                            icon-name="utility:warning"
+                            size="xx-small"
+                            variant="error"
+                            class="slds-m-right_xx-small"
+                        ></lightning-icon>
+                        {overdueLabel}
+                    </span>
+                </template>
+            </div>
+            <c-quick-edit-datatable
+                key-field="Id"
+                data={rows}
+                columns={columns}
+                draft-values={draftValues}
+                errors={errors}
+                hide-checkbox-column
+                show-row-number-column
+                onsave={handleSave}
+                oncancel={handleCancel}
+            ></c-quick-edit-datatable>
+        </template>
+        <template lwc:elseif={isLoaded}>
+            <p class="slds-p-horizontal_medium slds-text-color_weak empty">
+                No open opportunities on this account.
+            </p>
+        </template>
+    </lightning-card>
+</template>
