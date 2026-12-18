@@ -6,6 +6,20 @@ This Lightning Web Component sits on the **Account page** and lists the account'
 
 ![How it works](docs/architecture.png)
 
+## See it working
+
+**1. Open deals on the Account page, with the pipeline total and overdue close dates flagged**
+![Open Opportunities table with pipeline total](docs/quick-editor-table.png)
+
+**2. Stage is edited with a real dropdown (custom datatable column type)**
+![Stage picklist dropdown inline in the table](docs/stage-dropdown.png)
+
+**3. A row that fails validation keeps its edits and shows the error, while the others save**
+![Row error: Required fields are missing: Close Date](docs/row-error.png)
+
+**4. Saved rows refresh in place**
+![Toast: 2 opportunities saved](docs/saved-toast.png)
+
 ## Features
 
 - **Inline editing**, with a real dropdown for Stage. `lightning-datatable` can't edit picklists out of the box, so the project adds a small custom `picklist` column type.
