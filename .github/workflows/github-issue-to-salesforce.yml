@@ -41,19 +41,21 @@ jobs:
 
       - name: Update linked Cases
         run: |
-          ORG_JSON=$(sf org display --target-org sf-org --json)
-          ACCESS_TOKEN=$(echo "$ORG_JSON" | jq -r '.result.accessToken')
-          INSTANCE_URL=$(echo "$ORG_JSON" | jq -r '.result.instanceUrl')
-          echo "::add-mask::$ACCESS_TOKEN"
-
-          PAYLOAD=$(jq -n --argjson n "$ISSUE_NUMBER" --arg s "$ISSUE_STATE" '{issueNumber: $n, state: $s}')
+          PAYLOAD=$(jq -cn --argjson n "$ISSUE_NUMBER" --arg s "$ISSUE_STATE" '{issueNumber: $n, state: $s}')
           echo "Issue #$ISSUE_NUMBER is now $ISSUE_STATE"
 
-          RESPONSE=$(curl --silent --show-error --fail-with-body \
-            --request POST "$INSTANCE_URL/services/apexrest/github/issue-status" \
-            --header "Authorization: Bearer $ACCESS_TOKEN" \
+          # The CLI signs the request itself, so no access token is handled here.
+          RESPONSE=$(sf api request rest "/services/apexrest/github/issue-status" \
+            --method POST \
             --header "Content-Type: application/json" \
-            --data "$PAYLOAD")
+            --body "$PAYLOAD" \
+            --target-org sf-org)
           echo "Salesforce response: $RESPONSE"
+
+          UPDATED=$(echo "$RESPONSE" | jq -r '.casesUpdated // empty')
+          if [ -z "$UPDATED" ] || [ "$(echo "$RESPONSE" | jq -r '.error // empty')" != "" ]; then
+            echo "::error::Salesforce did not accept the update: $RESPONSE"
+            exit 1
+          fi
           echo "### Issue #$ISSUE_NUMBER $ISSUE_STATE" >> "$GITHUB_STEP_SUMMARY"
-          echo "Cases updated: $(echo "$RESPONSE" | jq -r '.casesUpdated')" >> "$GITHUB_STEP_SUMMARY"
+          echo "Cases updated: $UPDATED" >> "$GITHUB_STEP_SUMMARY"
