@@ -4,7 +4,7 @@ A small, production-style Salesforce framework that I use as a starting point on
 
 - **One trigger per object.** All logic lives in handler classes that extend a shared `TriggerHandler` base.
 - **Switch handlers off without a deployment** using the `Trigger_Setting__mdt` custom metadata type, or bypass them from code during data loads.
-- **Recursion guard** that stops runaway trigger loops before they hit governor limits.
+- **Recursion guard** that stops runaway trigger loops before they hit governor limits. It counts each handler and trigger event separately, so normal insert-then-update flows never trip it.
 - **Central `Logger`** that saves errors, warnings and info messages as `Log__c` records, **even when the transaction rolls back**, by publishing them as platform events.
 
 Everything is built from scratch in a Developer Edition org with sample data. No client code or data is included.

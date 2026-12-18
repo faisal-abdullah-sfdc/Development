@@ -6,7 +6,8 @@
  *  - routing to the right method for the current trigger event
  *  - bypassing a handler from code (e.g. during data loads or in tests)
  *  - switching a handler off without a deployment (Trigger_Setting__mdt)
- *  - a recursion guard that stops runaway trigger loops
+ *  - a recursion guard that stops runaway trigger loops (counted per handler
+ *    and per trigger event, so a normal insert-then-update never trips it)
  */
 @SuppressWarnings('PMD.EmptyStatementBlock') // empty virtual methods are meant to be overridden
 public virtual class TriggerHandler {
@@ -42,7 +43,7 @@ public virtual class TriggerHandler {
         if (isBypassed(handlerName) || !isActive(handlerName)) {
             return;
         }
-        checkLoopCount(handlerName);
+        checkLoopCount(handlerName + ':' + this.context.name());
 
         switch on this.context {
             when BEFORE_INSERT { this.beforeInsert(); }
@@ -116,14 +117,14 @@ public virtual class TriggerHandler {
         return setting == null || setting.Is_Active__c;
     }
 
-    private void checkLoopCount(String handlerName) {
-        Integer count = loopCountByHandler.containsKey(handlerName)
-            ? loopCountByHandler.get(handlerName) + 1
+    private void checkLoopCount(String loopKey) {
+        Integer count = loopCountByHandler.containsKey(loopKey)
+            ? loopCountByHandler.get(loopKey) + 1
             : 1;
-        loopCountByHandler.put(handlerName, count);
+        loopCountByHandler.put(loopKey, count);
         if (count > this.maxLoopCount) {
             throw new TriggerHandlerException(
-                'Maximum loop count of ' + this.maxLoopCount + ' reached in ' + handlerName + '.'
+                'Maximum loop count of ' + this.maxLoopCount + ' reached in ' + loopKey + '.'
             );
         }
     }

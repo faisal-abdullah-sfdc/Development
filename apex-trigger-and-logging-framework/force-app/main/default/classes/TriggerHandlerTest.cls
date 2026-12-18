@@ -108,6 +108,19 @@ private class TriggerHandlerTest {
     }
 
     @IsTest
+    static void differentEventsDoNotShareTheLoopCount() {
+        RecordingHandler insertHandler = handlerFor(System.TriggerOperation.AFTER_INSERT);
+        RecordingHandler updateHandler = handlerFor(System.TriggerOperation.AFTER_UPDATE);
+        insertHandler.setMaxLoopCount(1);
+        updateHandler.setMaxLoopCount(1);
+
+        insertHandler.run();
+        updateHandler.run();
+
+        Assert.areEqual('afterUpdate', updateHandler.lastEvent, 'An update after an insert is not recursion');
+    }
+
+    @IsTest
     static void handlerNameIsTheClassName() {
         Assert.areEqual('AccountTriggerHandler', ((TriggerHandler) new AccountTriggerHandler()).getHandlerName(), 'Name should match the class');
     }
