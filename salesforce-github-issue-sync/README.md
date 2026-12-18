@@ -9,6 +9,20 @@ No middleware and no public endpoint in Salesforce: Salesforce calls GitHub thro
 
 ![How it works](docs/architecture.png)
 
+## See it working
+
+**1. A new Case gets its GitHub issue fields automatically**
+![Case record with Issue Id, Issue url and Issue Status](docs/case-record.png)
+
+**2. The issue Salesforce created on GitHub, with a link back to the Case**
+![GitHub issue created from the Case](docs/github-issue.png)
+
+**3. Closing the issue runs the GitHub Action, which updates the linked Case**
+![GitHub Actions run: Issue #1 closed, Cases updated: 1](docs/actions-run.png)
+
+**4. The Named Credential: the token lives in Salesforce, not in code**
+![GitHub API named credential](docs/named-credential.png)
+
 ---
 
 ## What's inside
