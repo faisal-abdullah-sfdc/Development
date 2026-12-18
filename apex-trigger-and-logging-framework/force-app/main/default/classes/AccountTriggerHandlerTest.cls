@@ -63,14 +63,16 @@ private class AccountTriggerHandlerTest {
 
     @IsTest
     static void canDeleteAccountWithOnlyClosedOpportunities() {
+        // Closed Lost on purpose: Salesforce itself can refuse to delete accounts
+        // that have Closed Won opportunities, which would hide what this test checks.
         Account acc = TestDataFactory.createAccounts(1, null, true)[0];
-        TestDataFactory.createOpportunity(acc.Id, 'Closed Won', true);
+        TestDataFactory.createOpportunity(acc.Id, 'Closed Lost', true);
 
         Test.startTest();
         Database.DeleteResult result = Database.delete(acc, false);
         Test.stopTest();
 
-        Assert.isTrue(result.isSuccess(), 'Delete should be allowed');
+        Assert.isTrue(result.isSuccess(), 'Delete should be allowed, but got: ' + result.getErrors());
     }
 
     @IsTest
