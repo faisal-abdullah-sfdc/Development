@@ -44,7 +44,7 @@ jobs:
       - uses: actions/setup-node@v4
         if: env.SFDX_AUTH_URL != ''
         with:
-          node-version: "20"
+          node-version: "22"
       - name: Install Salesforce CLI
         if: env.SFDX_AUTH_URL != ''
         run: npm install --global @salesforce/cli
